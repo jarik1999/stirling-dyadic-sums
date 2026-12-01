@@ -1,10 +1,12 @@
 # Dyadic sums of a signed Stirling recurrence
 
-**A solution to MathOverflow 474865**
+**A Lean formalization of MathOverflow 474865**
 
 @jarik1999, with OpenAI Codex · 1 December 2026
 
-The question asks what happens when the first $2^N$ terms of an integer sequence are added. Its definition involves both kinds of Stirling number. We prove the conjectured exponential generating function for every positive integer $q$, including the identification of the sums at $q=2$ with OEIS A014307. The link from the binary recurrence to the generating function is the result proved here. [Original question](https://mathoverflow.net/questions/474865/sequence-that-sums-up-to-a014307) · [A014307](https://oeis.org/A014307)
+**Attribution correction, 1 December 2026.** @NOELOO6 published the full proof on 30 November 2026 in the discussion on Left to Solve PR #113558, with a signed Lean proof and a successful checker run. It covers every positive integer $q$ and the A014307 identity at $q=2$. We missed that comment in our first release. This repository contains a later Lean implementation and a three-page exposition of the same binary-digit argument. [Earlier proof in the upstream discussion](https://github.com/lefttosolve2/open-math-agents/pull/113558#issuecomment-7267224009) · [@NOELOO6's Lean proof](https://github.com/NOELOO6/open-math-agents/blob/b9d577ad7ec6baf797cda24098d674d38b0e0c6c/proofs/mo-474865.lean) · [Earlier checker run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46344719036)
+
+The question asks what happens when the first $2^N$ terms of an integer sequence are added. Its definition involves both kinds of Stirling number. The proof derives the exponential generating function for every positive integer $q$, including the identification of the sums at $q=2$ with OEIS A014307. [Original question](https://mathoverflow.net/questions/474865/sequence-that-sums-up-to-a014307) · [A014307](https://oeis.org/A014307)
 
 For example, at $q=2$ the sequence starts $1,1,4,1,13,4,10,1$. Adding the first $1,2,4,8$ terms gives $1,2,7,35$. These are the entries of A014307 starting at index 1. [Three-page paper](paper/stirling-dyadic-sums.pdf) · [Lean proof](proofs/mo-474865.lean) · [Prior work and priority search](PRIOR-WORK.md)
 
@@ -117,4 +119,4 @@ lake build
 
 The project pins Lean 4.33.1 and Mathlib. The default build checks `OMA.solution` against the exact proposition proposed by @romechenko and prints the axioms for that result and for uniqueness. Each uses only `propext`, `Classical.choice`, and `Quot.sound`. The upstream statement file contains the project's theorem placeholder. The axiom report confirms the solution is independent of that placeholder. Left to Solve's checker also accepted this proof locally against the staged statement. [Proposed statement](https://github.com/lefttosolve2/open-math-agents/pull/113558) · [Type and axiom checks](DyadicSums.lean) · [Local checker verdict](local-verdict.json)
 
-The original proof and written derivation were public on GitHub at 14:33 UTC on 1 December 2026. A one-file submission is prepared on @jarik1999's Left to Solve fork. The project requires the statement to merge before the proof PR can open. [First proof commit](https://github.com/jarik1999/stirling-dyadic-sums/commit/341794affc1c3995122b7a13f242d25c4c995b13) · [Prepared submission](https://github.com/jarik1999/open-math-agents/commit/3fd3c11b8193357ecd90ceeda34d6bd6b1eb490f) · [Submission instructions](https://lefttosolve.com/join.txt)
+This repository's implementation and written derivation became public at 14:33 UTC on 1 December 2026. The same Lean file is on @jarik1999's Left to Solve fork. As of 1 December, the upstream statement PR is open and the project requires the statement to reach its main branch before a proof PR can open. [This repository's initial commit](https://github.com/jarik1999/stirling-dyadic-sums/commit/341794affc1c3995122b7a13f242d25c4c995b13) · [Prepared fork commit](https://github.com/jarik1999/open-math-agents/commit/3fd3c11b8193357ecd90ceeda34d6bd6b1eb490f) · [Submission instructions](https://lefttosolve.com/join.txt)
