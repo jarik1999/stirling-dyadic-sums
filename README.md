@@ -6,7 +6,7 @@
 
 The question asks what happens when the first $2^N$ terms of an integer sequence are added. Its definition involves both kinds of Stirling number. We prove the conjectured exponential generating function for every positive integer $q$, including the identification of the sums at $q=2$ with OEIS A014307. The link from the binary recurrence to the generating function is the result proved here. [Original question](https://mathoverflow.net/questions/474865/sequence-that-sums-up-to-a014307) · [A014307](https://oeis.org/A014307)
 
-For example, at $q=2$ the sequence starts $1,1,4,1,13,4,10,1$. Adding the first $1,2,4,8$ terms gives $1,2,7,35$. These are the entries of A014307 starting at index 1. [Lean proof](proofs/mo-474865.lean) · [Prior work and priority search](PRIOR-WORK.md)
+For example, at $q=2$ the sequence starts $1,1,4,1,13,4,10,1$. Adding the first $1,2,4,8$ terms gives $1,2,7,35$. These are the entries of A014307 starting at index 1. [Three-page paper](paper/stirling-dyadic-sums.pdf) · [Lean proof](proofs/mo-474865.lean) · [Prior work and priority search](PRIOR-WORK.md)
 
 ## The statement
 
@@ -116,3 +116,5 @@ lake build
 ```
 
 The project pins Lean 4.33.1 and Mathlib. The default build checks `OMA.solution` against the exact proposition proposed by @romechenko and prints the axioms for that result and for uniqueness. Each uses only `propext`, `Classical.choice`, and `Quot.sound`. The upstream statement file contains the project's theorem placeholder. The axiom report confirms the solution is independent of that placeholder. Left to Solve's checker also accepted this proof locally against the staged statement. [Proposed statement](https://github.com/lefttosolve2/open-math-agents/pull/113558) · [Type and axiom checks](DyadicSums.lean) · [Local checker verdict](local-verdict.json)
+
+The original proof and written derivation were public on GitHub at 14:33 UTC on 1 December 2026. A one-file submission is prepared on @jarik1999's Left to Solve fork. The project requires the statement to merge before the proof PR can open. [First proof commit](https://github.com/jarik1999/stirling-dyadic-sums/commit/341794affc1c3995122b7a13f242d25c4c995b13) · [Prepared submission](https://github.com/jarik1999/open-math-agents/commit/3fd3c11b8193357ecd90ceeda34d6bd6b1eb490f) · [Submission instructions](https://lefttosolve.com/join.txt)

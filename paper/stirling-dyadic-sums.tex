@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,xcolor,hyperref}
+\definecolor{ink}{HTML}{224C58}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,
+pdftitle={Dyadic sums of a signed Stirling recurrence},
+pdfauthor={jarik1999 with OpenAI Codex},
+pdfsubject={A solution to MathOverflow 474865 with a Lean 4 proof},
+pdfkeywords={MathOverflow 474865, OEIS A014307, Stirling numbers, binary recurrence, dyadic sums, Lean 4}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\heading}[1]{\vspace{.45em}{\large\bfseries #1}\par\nobreak}
+\newcommand{\repo}{https://github.com/jarik1999/stirling-dyadic-sums}
+\raggedbottom
+\begin{document}
+
+{\color{ink}\small\bfseries MathOverflow 474865 \quad$\cdot$\quad 1 December 2026}\par
+\vspace{3mm}
+{\LARGE\bfseries Dyadic sums of a signed Stirling recurrence}\par
+{\large \href{https://github.com/jarik1999}{@jarik1999}, with OpenAI Codex}\par
+\vspace{3mm}
+For a sequence defined by the two kinds of Stirling number, we evaluate the sum
+of its first $2^N$ terms. The result proves the parameter family conjectured in
+\href{https://mathoverflow.net/questions/474865}{MathOverflow 474865}. At
+$q=2$ the sums give \href{https://oeis.org/A014307}{OEIS A014307}.
+A \href{\repo}{Lean 4 proof} checks both conclusions against the proposed
+formal statement.
+
+\heading{1. The conjectures}
+Let $S(p,j)$ denote a Stirling number of the second kind and $s(j,i)$ a
+\emph{signed} Stirling number of the first kind. For an integer $q\ge1$, impose
+$b(0)=1$ and, for all $m,n,k\ge0$, the rule
+\begin{equation}
+ b\!\left(2^m[2^n(2k+1)-1]\right)
+ =\sum_{i=1}^{m+1} b(2^i k)(-q)^{m+1-i}
+    \sum_{j=i}^{m+1} j^n s(j,i)S(m+1,j).
+ \label{rec}
+\end{equation}
+Set $a_0=1$, $a_{N+1}=\sum_{k=0}^{2^N-1}b(k)$ and
+$A(t)=\sum_{N\ge0}a_N t^N/N!$.
+For $q=2$, the first eight entries of $b$ are $1,1,4,1,13,4,10,1$.
+The sums of the first $1,2,4,8$ terms are therefore $1,2,7,35$.
+
+\textbf{Theorem.} Equation \eqref{rec} has exactly one integer solution. Its dyadic
+sums have exponential generating function
+\begin{equation}
+ A(t)=\exp\!\left(\sum_{n\ge0}\frac{t^{n+1}}{(n+1)!}
+               \sum_{j=0}^n j!\,S(n,j)(q-1)^{n-j}\right).
+ \label{egf}
+\end{equation}
+In particular $A(t)^2(2-e^t)=e^t$ for $q=2$. With $A(0)=1$, this gives
+$a_N=\mathrm{A014307}(N)$ for every $N$. All series below are formal over
+the rationals, and $0^0=1$.
+
+\heading{2. Reading a binary digit}
+For an integer sequence $u=(u_0,u_1,\ldots)$, define two operations
+\[
+ (L_z u)_j=u_{j+1}-zj u_j,\qquad (Ru)_j=j u_j.
+\]
+The sum of the digit operations is $L_q+R=L_{q-1}$. Start with
+$h_0=1$, $h_{j+1}=(1+qj)h_j$. Since $L_qh=h$, the assignments
+\[
+ U(0)=h,\qquad U(2k)=L_q U(k),\qquad U(2k+1)=R U(k)
+\]
+are consistent at zero and determine a vector $U(k)$ at every index.
+Take $b(k)=U(k)_1$. Then $b(0)=1$. We next check that this construction
+gives the prescribed values for entire runs of bits.
+
+\newpage
+\heading{3. Recovering the signed Stirling recurrence}
+Write $\lambda_p(u)=(L_q^p u)_0$. Its expansion in the coordinates of $u$
+and the reverse expansion are
+\begin{align}
+ \lambda_p(u)&=\sum_{j=0}^p(-q)^{p-j}S(p,j)u_j, \label{forward}\\
+ u_j&=\sum_{i=0}^j(-q)^{j-i}s(j,i)\lambda_i(u). \label{inverse}
+\end{align}
+To prove \eqref{forward}, start at $p=0$ and apply the identity at $p$ to
+$L_qu$. The terms containing $u_j$ combine by
+$S(p+1,j)=jS(p,j)+S(p,j-1)$. For \eqref{inverse}, write
+$c(j,i)=(-1)^{j-i}s(j,i)$ for $i\le j$. From
+$u_{j+1}=(L_qu)_j+qj u_j$ and
+$\lambda_i(L_qu)=\lambda_{i+1}(u)$, induction gives the coefficients
+$q^{j+1-i}c(j+1,i)$ because $c(j+1,i)=jc(j,i)+c(j,i-1)$.
+Both inductions start with coefficient 1, and entries outside the triangle
+vanish.
+
+Fix $p=m+1$ and $u=U(2k)$. Appending $n$ ones to $2k$ gives
+$2^n(2k+1)-1$. Appending $m$ zeros then applies $L_q^m$. Since
+$(L_qv)_0=v_1$, the left side of \eqref{rec} is $\lambda_p(R^nu)$.
+Substituting \eqref{forward} and \eqref{inverse} and using
+$(R^nu)_j=j^n u_j$ gives
+\[
+ \lambda_p(R^nu)=\sum_{i=1}^p \lambda_i(u)(-q)^{p-i}
+                    \sum_{j=i}^p j^n s(j,i)S(p,j).
+\]
+In the finite interchange the $i=0$ terms vanish, since $p>0$,
+$S(p,0)=0$, and $s(j,0)=0$ for $j>0$. For $i\ge1$,
+$\lambda_i(U(2k))=(L_q^{i-1}U(2k))_1=b(2^i k)$. This proves \eqref{rec},
+including $k=0$ and $n=0$.
+
+For uniqueness, write any positive index as $2^m d$ with $d$ odd, and write
+$d+1=2^n(2k+1)$. Then $n\ge1$ and $d\ge4k+1$. Every right-hand
+argument $2^i k$ is at most $2^{m+1}k<2^m d$. Strong induction starting
+from $b(0)=1$ proves uniqueness.
+
+\heading{4. Summing the binary words}
+Set $r=q-1$. Pairing each even index with the following odd index doubles
+the width of the summation range and applies $L_q+R=L_r$ to the vector
+sum. The initial vector is $h$, so
+\[
+ \sum_{k<2^N}U(k)=L_r^Nh,\qquad a_N=(L_r^N h)_0\quad(N\ge0).
+\]
+For the second equality use $(L_r v)_0=v_1$ when $N>0$ and $h_0=1$ at
+$N=0$. Applying \eqref{forward} with $r$ in place of $q$ gives
+\[
+ a_N=\sum_{j=0}^N(1-q)^{N-j}S(N,j)
+                 \prod_{\ell=0}^{j-1}(1+q\ell).
+\]
+This expression also appears at parameters $(1,q)$ in an
+\href{https://mathoverflow.net/questions/445990}{earlier question} about
+inserting a leading bit into a binary mask.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/38682}{Mapika's proof}
+establishes that mask identity. The construction above derives the finite sum
+directly from \eqref{rec}.
+
+\newpage
+\heading{5. The exponential generating function}
+Let $H(w)=\sum_{j\ge0}h_j w^j/j!$. The recursion for $h$ gives
+$(1-qw)H'(w)=H(w)$. On exponential generating functions the operator $L_r$
+acts as $F(w)\mapsto(1-rw)F'(w)$. Define $\psi(0)=0$ and
+$\psi'=1-r\psi$. The chain rule reads
+\[
+ \frac{d}{dt}F(\psi(t))=\big[(1-rw)F'(w)\big]_{w=\psi(t)}.
+\]
+After $N$ differentiations at $t=0$, the coefficient sequence of
+$H(\psi(t))$ has $N$th entry $(L_r^Nh)_0=a_N$. Hence $A=H(\psi)$, and
+\begin{equation}
+ (1-q\psi)A'=(1-r\psi)A,\qquad A(0)=1 .
+ \label{ode}
+\end{equation}
+
+For $r\ne0$ set $\psi=(1-e^{-rt})/r$ and $\eta=(e^{rt}-1)/r$. For $r=0$
+set $\psi=\eta=t$. In both cases $\psi=(1-r\psi)\eta$. Thus
+\[
+ 1-q\psi=(1-r\psi)(1-\eta),\qquad \frac{A'}{A}=\frac{1}{1-\eta}.
+\]
+All denominators in the power-series quotient have constant term 1.
+To compute the right side put $T(n,j)=n![t^n]\eta^j/j!$.
+From $\eta'=1+r\eta$ we have, for $j\ge1$,
+\[
+ T(n+1,j)=T(n,j-1)+rjT(n,j).
+\]
+At $j=0$ we have $T(n,0)=[n=0]$, and $T(n,j)=0$ for $j>n$ because
+$\eta(0)=0$. Induction yields $T(n,j)=r^{n-j}S(n,j)$ for $j\le n$.
+Expanding $(1-\eta)^{-1}=\sum_{j\ge0}\eta^j$, it follows that
+\[
+ [t^n]\,\frac{A'}A=\frac1{n!}\sum_{j=0}^n j!\,r^{n-j}S(n,j).
+\]
+Termwise integration with zero constant term, followed by exponentiation,
+proves \eqref{egf} for every $q\ge1$.
+
+For $q=2$, we have $\psi=1-e^{-t}$ and $\psi'=1-\psi$.
+Equation \eqref{ode} makes the derivative of $A^2(1-2\psi)$ zero.
+Its constant term is 1, so $A^2(2e^{-t}-1)=1$. Multiplying by $e^t$
+proves the claimed A014307 identity. \hfill\rule{1.4mm}{1.4mm}
+
+\heading{Prior work and formal verification}
+The case $q=1$ occurs in Mikhail Kurkov's July 2024 formula for
+\href{https://oeis.org/A329369}{A329369}, using
+\href{https://mathoverflow.net/a/474668}{Max Alekseyev's Stirling identity}.
+The sequence A014307 and its generating function were already known.
+The contribution here is the proof from the parameterized binary recurrence
+to the dyadic-sum formula. A \href{\repo/blob/main/PRIOR-WORK.md}{dated search
+record} gives the scope of the priority check.
+
+The \href{\repo/blob/main/proofs/mo-474865.lean}{Lean proof} proves the precise
+\href{https://github.com/lefttosolve2/open-math-agents/pull/113558}{statement
+proposed by @romechenko}. Lean 4.33.1 reports only
+\emph{propext}, \emph{Classical.choice} and \emph{Quot.sound} for the
+main theorem and the uniqueness theorem.
+\end{document}
